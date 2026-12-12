@@ -1,0 +1,512 @@
+# WALIMU EDGE
+## Developer Setup & Collaboration Guide — v0.1.0
+
+**Project Repository:** https://github.com/akats10/walimu-edge
+
+**Project Objective:** Building an offline-first, NCDC-aligned, multilingual STEM educational AI application capable of running on an ordinary computer with 8 GB RAM.
+
+---
+
+## STEP 1 — Install the required software
+
+Every team member must have the following software installed on their computer.
+
+| Software | Purpose | Download |
+|---|---|---|
+| Visual Studio Code | Writing and editing code | https://code.visualstudio.com/ |
+| Git | GitHub collaboration | https://git-scm.com/downloads |
+| Node.js 22 LTS | Running the frontend | https://nodejs.org/ |
+| Python 3.12 or 3.13 | Running the backend | https://www.python.org/downloads/ |
+| Ollama | Running the local AI model | https://ollama.com/download |
+
+When installing Python, select **Add Python to PATH**.
+
+After installing the software, restart VS Code.
+
+### Verify the installations
+
+Open VS Code, navigate to **Terminal → New Terminal**, and run:
+
+```powershell
+git --version
+node --version
+npm --version
+py --version
+ollama --version
+```
+
+Each command should return a version number.
+
+---
+
+## STEP 2 — Clone the GitHub repository
+
+Cloning means downloading a copy of the team's shared source code onto your computer.
+
+Open your VS Code terminal and navigate to your Desktop:
+
+```powershell
+cd "$HOME\Desktop"
+```
+
+Clone the repository:
+
+```powershell
+git clone https://github.com/akats10/walimu-edge.git
+```
+
+Enter the project folder:
+
+```powershell
+cd walimu-edge
+```
+
+Open the project in VS Code:
+
+```powershell
+code .
+```
+
+Alternatively, open the downloaded folder manually using **File → Open Folder**.
+
+You should see the following project structure:
+
+```text
+walimu-edge/
+│
+├── backend/
+│   ├── app/
+│   ├── data/
+│   ├── tests/
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── app/
+│   ├── package.json
+│   └── next.config.ts
+│
+├── .github/
+├── .gitignore
+└── README.md
+```
+
+---
+
+## STEP 3 — Download the offline AI model
+
+Our initial AI model is Qwen3 1.7B, selected because of its relatively low memory requirements.
+
+Open **Terminal 1** in VS Code and run:
+
+```powershell
+ollama pull qwen3:1.7b
+```
+
+The download is approximately 1.4 GB.
+
+Internet connectivity is required for this initial download. After downloading, the model can operate locally.
+
+Test the model:
+
+```powershell
+ollama run qwen3:1.7b
+```
+
+Enter a sample question:
+
+```text
+Explain Newton's first law of motion.
+```
+
+If the model generates a response, the local AI engine is working.
+
+Exit the chat by typing:
+
+```text
+/bye
+```
+
+Keep the Ollama application running in the background.
+
+Check that the downloaded model exists:
+
+```powershell
+ollama list
+```
+
+If the Ollama server is not running, start it using:
+
+```powershell
+ollama serve
+```
+
+Do not run a second Ollama server if one is already running.
+
+---
+
+## STEP 4 — Set up the backend
+
+The backend handles AI requests, curriculum retrieval, scientific calculations and language services.
+
+Open **Terminal 2** in VS Code.
+
+From the main project folder, run:
+
+```powershell
+cd backend
+```
+
+### 4.1 Create a Python virtual environment
+
+```powershell
+py -3.13 -m venv .venv
+```
+
+If you installed Python 3.12 instead, use:
+
+```powershell
+py -3.12 -m venv .venv
+```
+
+A virtual environment keeps the project's Python libraries separate from other applications on your computer.
+
+### 4.2 Install backend dependencies
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### 4.3 Run the backend tests
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+The automated tests should pass before proceeding.
+
+### 4.4 Start the backend server
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+You should see:
+
+```text
+INFO: Application startup complete.
+INFO: Uvicorn running on http://127.0.0.1:8000
+```
+
+Do not close this terminal.
+
+### 4.5 Verify the backend
+
+Open your browser and visit:
+
+**http://localhost:8000**
+
+You should see the Walimu diagnostic interface.
+
+You can also check the system status at:
+
+**http://localhost:8000/health**
+
+Look for:
+
+```json
+"model_ready": true
+```
+
+This indicates that the backend can detect the selected local AI model.
+
+---
+
+## STEP 5 — Set up the frontend
+
+The frontend is the actual user interface through which students interact with Walimu Edge.
+
+Open **Terminal 3** in VS Code.
+
+Make sure you are in the main `walimu-edge` folder.
+
+Navigate to the frontend:
+
+```powershell
+cd frontend
+```
+
+Install the required JavaScript packages:
+
+```powershell
+npm install
+```
+
+Start the development server:
+
+```powershell
+npm run dev
+```
+
+You should see:
+
+```text
+Local: http://localhost:3000
+```
+
+Do not close this terminal.
+
+If PowerShell prevents npm scripts from executing, use:
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
+
+---
+
+## STEP 6 — Launch Walimu Edge
+
+Open your browser and navigate to:
+
+# http://localhost:3000
+
+The application should display the Walimu Edge learning interface.
+
+The current version includes:
+
+- Walimo AI tutor.
+- Senior One Mathematics.
+- Senior One Physics.
+- Teach Me learning mode.
+- Guide Me learning mode.
+- Test Me learning mode.
+- Local lesson library.
+- Interactive density laboratory.
+- AI inference performance metrics.
+- Optional Luganda translation.
+
+The application uses three interconnected services:
+
+| Service | Address |
+|---|---|
+| Next.js frontend | localhost:3000 |
+| FastAPI backend | localhost:8000 |
+| Ollama AI engine | localhost:11434 |
+
+All three services operate on your local computer.
+
+---
+
+## STEP 7 — Test the application
+
+### Test A: AI tutoring
+
+Select Physics and enter:
+
+```text
+Why does a ship float while a stone sinks?
+```
+
+Walimo should retrieve relevant learning notes and generate a response using the local language model.
+
+### Test B: Mathematics
+
+Select Mathematics and enter:
+
+```text
+How do I solve 2x + 3 = 11?
+```
+
+### Test C: STEM laboratory
+
+Open the STEM Lab, adjust the mass and volume of the object, and observe the changes in density and buoyancy.
+
+### Test D: Offline functionality
+
+After all dependencies and the AI model have been downloaded:
+
+1. Disconnect your computer from the internet.
+2. Refresh Walimu Edge.
+3. Ask a new Physics question.
+4. Open the lesson library.
+5. Test the STEM laboratory.
+
+These core features should continue working without internet connectivity.
+
+The hosted Sunbird translation service is an exception and requires internet access.
+
+---
+
+## STEP 8 — Configure GitHub for development
+
+Before contributing code, configure your Git identity.
+
+```powershell
+git config --global user.name "Your Name"
+git config --global user.email "Your GitHub Email"
+```
+
+Use your actual name and GitHub-associated email address.
+
+Accept the collaborator invitation sent by the repository administrator before attempting to push code.
+
+---
+
+## STEP 9 — Create your development branch
+
+Every team member must work on a separate feature branch.
+
+| Development responsibility | Branch |
+|---|---|
+| Frontend and user experience | `feat/frontend` |
+| Local AI and inference | `feat/local-ai` |
+| NCDC curriculum and RAG | `feat/rag` |
+| Sunbird and Luganda | `feat/luganda` |
+| STEM simulations | `feat/stem-lab` |
+
+For example, if you are responsible for frontend development, run:
+
+```powershell
+git switch main
+git pull origin main
+git switch -c feat/frontend
+```
+
+If the branch already exists on GitHub, fetch and switch to it instead of creating it again.
+
+You can now make changes without interfering with the main application.
+
+---
+
+## STEP 10 — Push your improvements to GitHub
+
+After making and testing your changes, run:
+
+```powershell
+git status
+```
+
+Stage your changes:
+
+```powershell
+git add .
+```
+
+Save your changes:
+
+```powershell
+git commit -m "feat: improved frontend interface"
+```
+
+Push your branch:
+
+```powershell
+git push -u origin feat/frontend
+```
+
+Replace `feat/frontend` with your assigned branch.
+
+Next, visit the GitHub repository, create a Pull Request and request a review before merging into `main`.
+
+---
+
+## STEP 11 — Receive updates from other developers
+
+Whenever new changes are merged into the main application, update your local code.
+
+First, commit or safely stash any unfinished work.
+
+Then run:
+
+```powershell
+git switch main
+git pull origin main
+```
+
+Return to your development branch:
+
+```powershell
+git switch feat/frontend
+```
+
+Integrate the latest changes:
+
+```powershell
+git merge main
+```
+
+Replace `feat/frontend` with your own branch name.
+
+---
+
+## STEP 12 — Running the application after the initial setup
+
+You do not need to reinstall everything whenever you restart your computer.
+
+Ensure Ollama is running, then open the following two terminals.
+
+**Terminal 1 — Backend**
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+**Terminal 2 — Frontend**
+
+```powershell
+cd frontend
+npm run dev
+```
+
+Both terminals should start from the main project folder.
+
+Open:
+
+**http://localhost:3000**
+
+---
+
+## Common errors and solutions
+
+| Error | Solution |
+|---|---|
+| `git is not recognized` | Install Git and restart VS Code. |
+| `npm is not recognized` | Install Node.js and restart VS Code. |
+| PowerShell script execution disabled | Use `npm.cmd` instead of `npm`. |
+| `py is not recognized` | Verify your Python installation and PATH. |
+| Local model not ready | Start Ollama and verify `ollama list`. |
+| Backend unavailable | Ensure FastAPI is running on port 8000. |
+| Module not found | Reinstall the relevant dependencies. |
+| Port already in use | Stop the previous instance of the server. |
+| GitHub permission denied | Accept the collaborator invitation and authenticate. |
+| Slow AI responses | Close unnecessary applications and check available RAM. |
+
+---
+
+## Team development rules
+
+- Never push experimental or untested code directly to `main`.
+- Test your feature locally before submitting a Pull Request.
+- Never commit API keys, passwords, model binaries or private student information.
+- Communicate before modifying files owned by another developer.
+- Maintain offline functionality as a fundamental requirement.
+- Do not present untested features as completed.
+- Prioritize working functionality over unnecessary complexity.
+
+## Developer readiness checklist
+
+- [ ] Required software installed.
+- [ ] GitHub collaborator invitation accepted.
+- [ ] Repository cloned.
+- [ ] Qwen3 model downloaded and tested.
+- [ ] Backend dependencies installed.
+- [ ] Backend tests passed.
+- [ ] Frontend running.
+- [ ] AI tutor responding.
+- [ ] Offline functionality verified.
+- [ ] Development branch created.
+
+**Engineering principle: At every stage of development, we must have a working application that can be demonstrated.**
+
+**WALIMU EDGE — Quality education that doesn't discriminate.**
