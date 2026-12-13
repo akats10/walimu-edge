@@ -11,11 +11,11 @@ from fastapi.responses import HTMLResponse, StreamingResponse
 from pathlib import Path
 from pydantic import BaseModel, Field
 from .retrieval import retrieve, lessons, search
-from . import semantic
+from . import semantic, stem
 from starlette.concurrency import run_in_threadpool
 from . import language
 
-app = FastAPI(title='Walimu Edge', version='0.3.1')
+app = FastAPI(title='Walimu Edge', version='0.4.0')
 app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:3000','http://127.0.0.1:3000'], allow_methods=['GET','POST'], allow_headers=['Content-Type'])
 OLLAMA = 'http://127.0.0.1:11434'
 MODEL = os.getenv('WALIMU_MODEL', 'qwen3:1.7b')
@@ -113,6 +113,15 @@ def prepare_question(req: Ask):
     normalized = re.sub(r'[^a-z ]', '', req.question.lower()).strip()
     if normalized in {'hi','hey','hello','good morning','good afternoon','good evening'}:
         return [], {'answer':'Hello! I am Walimo. What would you like to learn in Mathematics or Physics?', 'sources':[], 'status':'greeting','model':None,'elapsed_ms':0,'tokens_per_second':None}
+    # Deterministic tools in Teach mode only: Guide/Test must not reveal answers.
+    computed = stem.solve(req.question, req.subject) if req.mode == 'teach' else None
+    if computed:
+        tool, topic, answer = computed
+        sources = [dict(d, retrieval_method='tool-topic') for d in lessons()
+                   if d['id'] == topic and d['subject'] == req.subject and d['level'] == req.level]
+        if sources:
+            return sources, {'answer':answer, 'sources':sources, 'status':'computed_locally',
+                'tool':tool, 'model':None, 'elapsed_ms':0, 'tokens_per_second':None}
     sources = retrieve(req.question,req.subject,req.level)
     # Use previous grounded questions for likely follow-ups, not all unmatched queries.
     followup = re.match(r'^(why\b|how\b|what about\b|can you\b|could you\b|give me\b|another\b|explain\b|tell me\b|and\b|so\b)', req.question.strip().lower())
@@ -143,6 +152,7 @@ def ask(req: Ask):
     try:
         sources, immediate = prepare_question(req)
         if immediate is not None:
+            immediate['elapsed_ms'] = round((time.monotonic()-start)*1000)
             return immediate
         try:
             answer, speed = generate(req.question,req.subject,req.mode,sources,req.history)
@@ -173,6 +183,7 @@ async def answer_frames(req: Ask):
     try:
         sources, immediate = await run_in_threadpool(prepare_question, req)
         if immediate is not None:
+            immediate['elapsed_ms'] = round((time.monotonic()-start)*1000)
             yield frame('done', response=immediate)
             return
         yield frame('start')

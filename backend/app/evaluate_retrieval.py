@@ -27,7 +27,8 @@ def main():
     for subject, expected, question in CASES:
         start = time.perf_counter()
         base = lexical(question, subject, 'S1')
-        improved, method, status = search(question, subject, 'S1')
+        diagnostic = {}
+        improved, method, status = search(question, subject, 'S1', diagnostics=diagnostic)
         if status == 'embedding_unavailable':
             raise SystemExit('Local embedding request failed; benchmark stopped.')
         a = base[0]['id'] if base else None
@@ -35,6 +36,7 @@ def main():
         totals[0] += a == expected
         totals[1] += b == expected
         print(f'{question}\n  expected={expected} BM25={a} combined={b} ({method}, {1000*(time.perf_counter()-start):.0f} ms)')
+        print(f'  semantic top={diagnostic.get("semantic_top")} margin={diagnostic.get("margin")} concept={diagnostic.get("concept_hint")}')
     print(f'Expected top-1 or abstention: BM25 {totals[0]}/{len(CASES)}, combined {totals[1]}/{len(CASES)}')
     print('Authored smoke cases, not independent evidence of educational accuracy.')
 
