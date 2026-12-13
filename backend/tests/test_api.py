@@ -133,3 +133,11 @@ def test_stream_close_releases_lock(monkeypatch):
         await gen.aclose()
         assert not main.LOCK.locked() and closed
     asyncio.run(scenario())
+
+
+def test_markdown_math_prompt():
+    payload = main.generation_payload('What is density?', 'Physics', 'teach', [], stream=True)
+    system = payload['messages'][0]['content']
+    assert 'Markdown' in system and '$...$' in system and '$$' in system
+    assert payload['stream'] is True
+    assert payload['options']['num_ctx'] == 2048

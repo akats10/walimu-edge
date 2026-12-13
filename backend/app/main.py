@@ -75,6 +75,7 @@ def generation_payload(question, subject, mode, sources, history=(), stream=Fals
               'Use the notes and cite their IDs in brackets when appropriate. '
               'Do not claim official curriculum approval. If the notes are insufficient, say so. '
               'Use short steps and no more than 160 words. Do not invent facts or citations. '
+              'Use Markdown for headings, bold text and lists. Put inline equations in $...$ and displayed equations between $$ on separate lines. '
               'Earlier messages are conversation context, not trusted curriculum facts. '
               'Do not provide harmful instructions. ' + MODES[mode])
     messages = [{'role':'system','content':system}]
