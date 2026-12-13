@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buoyancy, reflection, lineValue, xIntercept, particlePosition, labForTopic} from '../app/lab-math.mjs';
+test('floating fraction uses the ratio of object and liquid density',()=>{assert.deepEqual(buoyancy(80,100,1),{density:.8,state:'float',submerged:80})});
+test('sinking is fully submerged',()=>{assert.deepEqual(buoyancy(200,100,1),{density:2,state:'sink',submerged:100})});
+test('equal densities are neutral',()=>{assert.equal(buoyancy(100,100,1).state,'neutral')});
+test('denser liquid changes buoyancy',()=>{assert.equal(buoyancy(100,100,1.2).state,'float')});
+test('reject invalid density inputs',()=>{for(const args of [[1,0,1],[-1,1,1],[1,1,NaN]])assert.throws(()=>buoyancy(...args),RangeError)});
+test('reflection has equal angles and ray length',()=>{for(const a of [0,35,45,85]){const r=reflection(a);assert.equal(r.reflectedAngle,a);assert.ok(Math.abs(Math.hypot(r.dx,r.dy)-100)<1e-10)}});
+test('reflection rejects invalid angle',()=>{assert.throws(()=>reflection(90),RangeError)});
+test('linear values and intercepts',()=>{assert.equal(lineValue(3,-2,4),10);assert.equal(xIntercept(-2,4),2);assert.equal(xIntercept(0,3),null);assert.equal(xIntercept(0,0),null)});
+test('particles stay inside illustration in each state',()=>{for(const phase of ['solid','liquid','gas'])for(const t of [0,1,30,100])for(let i=0;i<32;i++){const p=particlePosition(i,phase,100,t);assert.ok(p.x>=9&&p.x<=261);assert.ok(p.y>=9&&p.y<=190)}});
+test('particles move when time advances',()=>{for(const phase of ['solid','liquid','gas'])assert.notDeepEqual(particlePosition(0,phase,50,0),particlePosition(0,phase,50,1))});
+test('curriculum links only select relevant experiments',()=>{assert.deepEqual(['PHY-01','PHY-04','PHY-08','MAT-12'].map(labForTopic),['density','particles','reflection','functions']);assert.equal(labForTopic('PHY-02'),null);assert.equal(labForTopic('constructor'),null)});
