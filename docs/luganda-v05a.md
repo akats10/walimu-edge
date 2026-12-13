@@ -1,0 +1,10 @@
+# v0.5a: bilingual text translation
+
+- Local provider: QVAC TranslatePsy-AfriSLM 0.8B Q4 GGUF, independent of Sunbird. Download once: `ollama pull hf.co/qvac/TranslatePsy-AfriSLM-0.8B-Q4-GGUF:Q4_K_M`, then `ollama cp hf.co/qvac/TranslatePsy-AfriSLM-0.8B-Q4-GGUF:Q4_K_M walimu-luganda:latest`.
+- Optional connected provider: Sunbird `/tasks/translate`, `SUNBIRD_API_TOKEN` set in the backend terminal; explicit consent for each request. No fallback from local to online. The previous `/translate` route remains compatible.
+- In the tutor, choose a provider, type a Luganda question, click translate to English, review and submit the English question as usual. Translate the final answer back to Luganda. The English source remains visible. No automatic speech or automatic language identification yet.
+- New endpoint: POST `/language/translate` with `text`, `source` (`eng` or `lug`), `target` (`eng` or `lug`), `provider` (`local` or `sunbird`), `consent` (required only for Sunbird). Local model readiness is a presence check, not a quality check.
+- Math expressions delimited by dollar signs and local source IDs are copied exactly; a conservative numeric digit check can reject valid translations. Other mathematical notation, units, sentence meaning, and scientific terminology may still be mistranslated. For long or complex answers, translate shorter excerpts. Model is unloaded after each local translation call; latency and peak RAM are not measured.
+- Model card: https://huggingface.co/qvac/TranslatePsy-AfriSLM-0.8B-Q4-GGUF (Apache 2.0 weights as declared by publisher; teacher model and synthetic training dataset have noncommercial terms; review licensing before commercial use).
+- API documentation: https://api.sunbird.ai/openapi.json
+- Test with internet disabled after downloading the model. Teacher/native-speaker review is required; do not advertise verified STEM translation accuracy. Use a held-out set of at least 20 bilingual questions, and record latency, peak RAM, semantic accuracy, numeric fidelity, and terminology fidelity.

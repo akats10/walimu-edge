@@ -13,9 +13,9 @@ from pydantic import BaseModel, Field
 from .retrieval import retrieve, lessons, search
 from . import semantic, stem
 from starlette.concurrency import run_in_threadpool
-from . import language
+from . import language, luganda
 
-app = FastAPI(title='Walimu Edge', version='0.4.0')
+app = FastAPI(title='Walimu Edge', version='0.5.0')
 app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:3000','http://127.0.0.1:3000'], allow_methods=['GET','POST'], allow_headers=['Content-Type'])
 OLLAMA = 'http://127.0.0.1:11434'
 MODEL = os.getenv('WALIMU_MODEL', 'qwen3:1.7b')
@@ -50,7 +50,7 @@ def health():
     except (httpx.HTTPError, ValueError):
         pass
     _, index_state = semantic.index(lessons())
-    return {'backend':'ready','model':MODEL,'model_ready':ready,'inference':'local-only','retrieval':'Hybrid available' if index_state == 'ready' else 'Curriculum-aware BM25 lexical','embedding_index':index_state,'embedding_model':semantic.MODEL,'mapped_topics':len(lessons()),'sunbird_enabled':language.configured(),'curriculum_reviewed':False}
+    return {'backend':'ready','model':MODEL,'model_ready':ready,'inference':'local-only','retrieval':'Hybrid available' if index_state == 'ready' else 'Curriculum-aware BM25 lexical','embedding_index':index_state,'embedding_model':semantic.MODEL,'mapped_topics':len(lessons()),'sunbird_enabled':language.configured(),'local_translation_ready':luganda.ready(),'curriculum_reviewed':False}
 
 class Translation(BaseModel):
     text: str = Field(min_length=1,max_length=2000)
@@ -61,6 +61,27 @@ def translate(req: Translation):
     if not req.consent:
         raise HTTPException(400,'Explicit consent is required to send text to Sunbird.')
     return {'text':language.translate(req.text),'provider':'Sunbird AI','mode':'connected','language':'lug'}
+
+class BilingualTranslation(BaseModel):
+    text: str = Field(min_length=1, max_length=2000)
+    source: Literal['eng','lug'] = 'eng'
+    target: Literal['eng','lug'] = 'lug'
+    provider: Literal['local','sunbird'] = 'local'
+    consent: bool = False
+
+@app.post('/language/translate')
+def bilingual_translation(req: BilingualTranslation):
+    if req.provider == 'sunbird' and not req.consent:
+        raise HTTPException(400, 'Explicit consent is required to send text online.')
+    if not LOCK.acquire(blocking=False):
+        raise HTTPException(429, 'Local AI is busy. Try again after the current response.')
+    try:
+        result = luganda.translate(req.text, req.source, req.target, req.provider)
+        return {'text': result, 'provider': req.provider,
+                'mode': 'offline' if req.provider == 'local' else 'connected',
+                'language': req.target, 'reviewed': False}
+    finally:
+        LOCK.release()
 
 @app.get('/lessons')
 def list_lessons():
