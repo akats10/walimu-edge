@@ -10,10 +10,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, StreamingResponse
 from pathlib import Path
 from pydantic import BaseModel, Field
-from .retrieval import retrieve, lessons
+from .retrieval import retrieve, lessons, search
+from . import semantic
+from starlette.concurrency import run_in_threadpool
 from . import language
 
-app = FastAPI(title='Walimu Edge', version='0.3.0')
+app = FastAPI(title='Walimu Edge', version='0.3.1')
 app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:3000','http://127.0.0.1:3000'], allow_methods=['GET','POST'], allow_headers=['Content-Type'])
 OLLAMA = 'http://127.0.0.1:11434'
 MODEL = os.getenv('WALIMU_MODEL', 'qwen3:1.7b')
@@ -47,7 +49,8 @@ def health():
             ready = any(m.get('name') == MODEL for m in r.json().get('models', []))
     except (httpx.HTTPError, ValueError):
         pass
-    return {'backend':'ready','model':MODEL,'model_ready':ready,'inference':'local-only','retrieval':'Curriculum-aware BM25 lexical','mapped_topics':len(lessons()),'sunbird_enabled':language.configured(),'curriculum_reviewed':False}
+    _, index_state = semantic.index(lessons())
+    return {'backend':'ready','model':MODEL,'model_ready':ready,'inference':'local-only','retrieval':'Hybrid available' if index_state == 'ready' else 'Curriculum-aware BM25 lexical','embedding_index':index_state,'embedding_model':semantic.MODEL,'mapped_topics':len(lessons()),'sunbird_enabled':language.configured(),'curriculum_reviewed':False}
 
 class Translation(BaseModel):
     text: str = Field(min_length=1,max_length=2000)
@@ -122,15 +125,25 @@ def prepare_question(req: Ask):
         return [], {'answer':'I could not find a matching local lesson. Try a question about the topics in your classroom.', 'sources':[], 'status':'no_match','model':None,'elapsed_ms':0,'tokens_per_second':None}
     return sources, None
 
+@app.post('/retrieval/search')
+def inspect_retrieval(req: Ask):
+    if not LOCK.acquire(blocking=False):
+        raise HTTPException(429, 'Local AI is busy. Try again shortly.')
+    try:
+        hits, method, state = search(req.question, req.subject, req.level)
+        return {'sources':hits, 'method':method, 'embedding_state':state}
+    finally:
+        LOCK.release()
+
 @app.post('/ask')
 def ask(req: Ask):
     start = time.monotonic()
-    sources, immediate = prepare_question(req)
-    if immediate is not None:
-        return immediate
     if not LOCK.acquire(blocking=False):
         raise HTTPException(429,'The local model is busy. Try again after the current answer.')
     try:
+        sources, immediate = prepare_question(req)
+        if immediate is not None:
+            return immediate
         try:
             answer, speed = generate(req.question,req.subject,req.mode,sources,req.history)
         except (httpx.HTTPError, ValueError, KeyError):
@@ -153,15 +166,15 @@ async def ollama_chunks(payload):
 
 async def answer_frames(req: Ask):
     start = time.monotonic()
-    sources, immediate = prepare_question(req)
-    if immediate is not None:
-        yield frame('done', response=immediate)
-        return
     if not LOCK.acquire(blocking=False):
         yield frame('error', message='The local model is busy. Try again shortly.')
         return
     upstream = None
     try:
+        sources, immediate = await run_in_threadpool(prepare_question, req)
+        if immediate is not None:
+            yield frame('done', response=immediate)
+            return
         yield frame('start')
         payload = generation_payload(req.question, req.subject, req.mode, sources, req.history, stream=True)
         upstream = ollama_chunks(payload)
