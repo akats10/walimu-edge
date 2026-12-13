@@ -41,3 +41,31 @@ def test_translation_requires_consent(monkeypatch):
 def test_translation_no_token(monkeypatch):
     monkeypatch.delenv('SUNBIRD_API_TOKEN',raising=False)
     assert client.post('/translate',json={'text':'Hello','consent':True}).status_code==503
+
+
+def test_greeting():
+    r = client.post('/ask', json={'subject':'Physics','question':'hey'})
+    assert r.status_code == 200 and r.json()['status'] == 'greeting'
+    assert r.json()['model'] is None
+
+def test_followup_uses_recent_context(monkeypatch):
+    received = {}
+    def fake(question, subject, mode, sources, history):
+        received.update(question=question, sources=sources, history=history)
+        return 'Here is another example. [PHY-01]', 10
+    monkeypatch.setattr(main, 'generate', fake)
+    r = client.post('/ask', json={'subject':'Physics','question':'Give me another example',
+        'history':[{'question':'What is density?', 'answer':'Mass divided by volume.'}]})
+    assert r.status_code == 200 and r.json()['status'] == 'generated_locally'
+    assert received['sources'][0]['id'] == 'PHY-01'
+    assert received['history'][0].question == 'What is density?'
+
+def test_history_is_bounded():
+    turn = {'question':'What is density?', 'answer':'Mass divided by volume.'}
+    r = client.post('/ask', json={'subject':'Physics','question':'What is density?', 'history':[turn]*5})
+    assert r.status_code == 422
+
+def test_unrelated_question_still_has_no_match():
+    r = client.post('/ask', json={'subject':'Physics','question':'dinosaurs',
+        'history':[{'question':'What is density?', 'answer':'Mass divided by volume.'}]})
+    assert r.json()['status'] == 'no_match'
