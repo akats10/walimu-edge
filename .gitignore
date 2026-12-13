@@ -11,3 +11,4 @@ out/
 *.sqlite3
 *.gguf
 backend/data/private/
+frontend/next-env.d.ts
