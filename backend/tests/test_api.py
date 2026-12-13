@@ -11,7 +11,7 @@ def test_retrieve():
     assert retrieve('dinosaurs', 'Physics','S1')==[]
 
 def test_library_and_density():
-    assert len(client.get('/lessons').json())==4
+    assert len(client.get('/lessons').json())==22
     assert client.post('/tools/density',json={'mass_g':200,'volume_cm3':100}).json()['density_kg_m3']==2000
     assert client.post('/tools/density',json={'mass_g':200,'volume_cm3':0}).status_code==422
 

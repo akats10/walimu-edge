@@ -1,0 +1,12 @@
+# Walimu Knowledge Engine v0.3a
+
+This release maps all Senior 1 programme-planner topics in the two supplied NCDC 2019 lower-secondary syllabuses: 14 Mathematics, 8 Physics. Each topic has an original short teaching note, a paraphrased learning goal, original activity and assessment prompts, syllabus page references, and scope notes where applicable. No PDF pages or extracted full-text tables are bundled. The notes are draft teaching resources, not official NCDC text or endorsement. Obtain permission before storing or redistributing protected source material or creating a full-text retrieval index; teacher review is still required.
+
+## Source structure
+Both syllabuses have three-column topic tables (outcomes / activities / assessment) and sometimes continuation pages. Mathematics uses repeated topic numbers within themes, so `planner_topic` is the programme planner sequence, not the printed detailed topic number. The Mathematics Reflection planner and detail disagree on periods (12 vs 10); the planner also says lines and curves while the detailed S1 topic covers linear equations. Physics Heat Transfer is topic 6 in planner order but printed as topic 4 in detail. The detailed Physics S1 scope restrictions are carried in the applicable notes. Page references are printed page numbers; PDF viewer positions are two greater in these supplied editions. For future editions verify offsets and scope rather than assuming them.
+
+## Retrieval
+The existing `/ask` and `/ask/stream` contracts remain intact. Topic title and keywords are weighted in the BM25 retriever, weak secondary matches are discarded, and retrieval stays within the selected subject and level. The model sees the learning goal, scope, short teaching note and a mode-specific activity or assessment. The model is not guaranteed to obey scope or answer correctly; teacher evaluation remains necessary. Source references show the syllabus mapping, not proof that the original note is quoted from the syllabus.
+
+## Test and next step
+From backend: `python -m pytest -q`. The new topic tests are authored examples, not an independent benchmark. No embedding model or external API is required. Next release: optional local embedding index and hybrid ranking, compare independent paraphrased queries with the lexical baseline, then add richer reviewed teaching notes per learning outcome. Do not load a second model concurrently on an 8GB laptop without measurement.

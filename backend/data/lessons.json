@@ -1,6 +1,560 @@
 [
- {"id":"PHY-01","subject":"Physics","level":"S1","topic":"Measurement and density","keywords":"mass volume density float sink water ship units kg m3","text":"Density is mass divided by volume. SI units are kilograms per cubic metre (kg/m³). A 200 g object with a volume of 100 cm³ has a density of 2 g/cm³. An object with average density less than water can float; buoyancy also depends on displaced fluid. Measure mass with a balance and volume with a measuring cylinder or dimensions for regular solids.","source":"Walimu original prototype learning note","reviewed":false},
- {"id":"PHY-02","subject":"Physics","level":"S1","topic":"Forces and motion","keywords":"force weight gravity mass newton motion acceleration friction","text":"A force is a push or pull, measured in newtons. Weight is the gravitational force acting on a body: W = mg. Mass measures the amount of matter in kilograms. For classroom calculations near Earth's surface, g may be approximated as 10 N/kg if specified. Friction opposes relative motion between surfaces.","source":"Walimu original prototype learning note","reviewed":false},
- {"id":"MAT-01","subject":"Mathematics","level":"S1","topic":"Fractions and percentages","keywords":"fraction ratio percent percentage decimal numerator denominator discount","text":"A fraction represents part of a whole. To add fractions with unlike denominators, first find a common denominator. A percentage is a fraction out of 100. For example, 25% of 80 is (25/100) × 80 = 20. A percentage can be converted to a decimal by dividing by 100.","source":"Walimu original prototype learning note","reviewed":false},
- {"id":"MAT-02","subject":"Mathematics","level":"S1","topic":"Basic algebra","keywords":"algebra linear equation solve unknown variable x balance","text":"An equation states that two expressions are equal. Preserve equality by performing the same valid operation on both sides. For example, to solve 2x + 3 = 11, subtract 3 from both sides to get 2x = 8, then divide both sides by 2 to get x = 4. Substitution checks the solution.","source":"Walimu original prototype learning note","reviewed":false}
+  {
+    "id": "MAT-03",
+    "subject": "Mathematics",
+    "level": "S1",
+    "term": 1,
+    "topic": "Number Bases",
+    "keywords": "base binary decimal octal abacus place value convert digit radix",
+    "text": "A digit contributes its value multiplied by the power of its base at that position. For example, binary 1011 equals 8+0+2+1=11 in base ten. To convert from base ten to another base, repeatedly divide by that base and read the remainders backwards. Digits must be smaller than the base.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Mathematics Syllabus (2019)",
+      "printed_pages": [
+        16
+      ],
+      "pdf_pages": [
+        18
+      ],
+      "planner_topic": 1,
+      "learning_goal": "Represent numbers by place value, convert bases and perform arithmetic in different bases.",
+      "activity": "Use counters in groups of two and ten to represent the same total.",
+      "assessment": "Convert 1101 in base two to base ten and explain each digit’s contribution.",
+      "scope": ""
+    }
+  },
+  {
+    "id": "MAT-04",
+    "subject": "Mathematics",
+    "level": "S1",
+    "term": 1,
+    "topic": "Working with Integers",
+    "keywords": "integer positive negative directed natural whole odd even prime composite factor multiples hcf lcm divisibility bodmas order operations",
+    "text": "Integers include negative whole numbers, zero and positive whole numbers. On a number line, adding a negative moves left. Apply brackets and the order of operations before adding or subtracting. Prime numbers have exactly two positive factors. Prime factorisation can identify HCF and LCM by selecting common minimum powers and all maximum powers respectively.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Mathematics Syllabus (2019)",
+      "printed_pages": [
+        17
+      ],
+      "pdf_pages": [
+        19
+      ],
+      "planner_topic": 2,
+      "learning_goal": "Use directed numbers, number classification, arithmetic order, factors, multiples and divisibility.",
+      "activity": "Record hypothetical temperatures above and below zero on a number line.",
+      "assessment": "Find the HCF and LCM of 18 and 24 using prime factors.",
+      "scope": ""
+    }
+  },
+  {
+    "id": "MAT-01",
+    "subject": "Mathematics",
+    "level": "S1",
+    "term": 1,
+    "topic": "Fractions, Percentages and Decimals",
+    "keywords": "fraction fractions ratio percent percentage percentages decimal decimals numerator denominator discount improper mixed recurring terminating",
+    "text": "A fraction represents part of a whole. To add fractions with unlike denominators, first find a common denominator. A percentage is a fraction out of 100. For example, 25% of 80 is (25/100) × 80 = 20. A percentage can be converted to a decimal by dividing by 100. A simplified fraction whose denominator has only prime factors 2 and 5 has a terminating decimal.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Mathematics Syllabus (2019)",
+      "printed_pages": [
+        18
+      ],
+      "pdf_pages": [
+        20
+      ],
+      "planner_topic": 3,
+      "learning_goal": "Convert between fraction forms, decimals and percentages; classify decimals and apply them to everyday problems.",
+      "activity": "Compare savings of 1/4 and 30% using a paper strip.",
+      "assessment": "A bag costs UGX 20,000 before a 15% reduction. Calculate the saving.",
+      "scope": ""
+    }
+  },
+  {
+    "id": "MAT-05",
+    "subject": "Mathematics",
+    "level": "S1",
+    "term": 1,
+    "topic": "Rectangular Cartesian Coordinates in 2 Dimensions",
+    "keywords": "cartesian coordinate grid x axis y axis ordered pair scatter plot scale points quadrant",
+    "text": "A Cartesian point (x,y) gives the horizontal position first and vertical position second. The origin is (0,0). Negative coordinates indicate the opposite directions to positive coordinates. A scatter graph plots paired measurements to look for relationships. Label axes and choose a scale that covers the data.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Mathematics Syllabus (2019)",
+      "printed_pages": [
+        19
+      ],
+      "pdf_pages": [
+        21
+      ],
+      "planner_topic": 4,
+      "learning_goal": "Label axes, plot points and shapes, and choose scales for paired data.",
+      "activity": "Plot several pairs of invented plant heights and ages on graph paper.",
+      "assessment": "Plot (-2,3) and (4,-1), then describe their positions.",
+      "scope": ""
+    }
+  },
+  {
+    "id": "MAT-06",
+    "subject": "Mathematics",
+    "level": "S1",
+    "term": 2,
+    "topic": "Geometric Construction Skills",
+    "keywords": "geometry geometric construct construction compass ruler perpendicular parallel bisector loci locus polygon angle",
+    "text": "A perpendicular meets another line at 90 degrees; parallel lines do not meet in a plane. Equal-radius arcs from both endpoints of a segment locate points on its perpendicular bisector. Joining their intersections gives the bisector. A locus is a set of points satisfying a condition.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Mathematics Syllabus (2019)",
+      "printed_pages": [
+        20
+      ],
+      "pdf_pages": [
+        22
+      ],
+      "planner_topic": 5,
+      "learning_goal": "Construct lines, angles and figures using instruments and recognise simple loci.",
+      "activity": "Use a compass and straightedge to bisect a segment.",
+      "assessment": "Explain how to check whether the constructed line is perpendicular.",
+      "scope": ""
+    }
+  },
+  {
+    "id": "MAT-07",
+    "subject": "Mathematics",
+    "level": "S1",
+    "term": 2,
+    "topic": "Sequence and Patterns",
+    "keywords": "sequence sequences pattern nth term number machine rule arithmetic progression",
+    "text": "A sequence is an ordered list. In an arithmetic sequence the difference between consecutive terms is constant. For 4,7,10,13 the difference is 3 and the nth term is 3n+1. Different rules can produce the same first few terms, so state the assumed rule.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Mathematics Syllabus (2019)",
+      "printed_pages": [
+        21
+      ],
+      "pdf_pages": [
+        23
+      ],
+      "planner_topic": 6,
+      "learning_goal": "Generate patterns, find terms and describe rules.",
+      "activity": "Create a number machine that doubles its input and adds one.",
+      "assessment": "Find the tenth term of 5,9,13,17 assuming a constant difference.",
+      "scope": ""
+    }
+  },
+  {
+    "id": "MAT-08",
+    "subject": "Mathematics",
+    "level": "S1",
+    "term": 2,
+    "topic": "Bearings",
+    "keywords": "bearing bearings compass direction north east south west clockwise scale drawing navigation",
+    "text": "A three-figure bearing measures an angle clockwise from north, such as 090 degrees for east. A scale drawing represents distances proportionally: at 1 cm to 2 km, 6 km is 3 cm. Mark north at the departure point before measuring a bearing.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Mathematics Syllabus (2019)",
+      "printed_pages": [
+        22
+      ],
+      "pdf_pages": [
+        24
+      ],
+      "planner_topic": 7,
+      "learning_goal": "Use compass directions, bearings and appropriate drawing scales.",
+      "activity": "Sketch a route with north arrows between home and school.",
+      "assessment": "Draw a 4 km journey on bearing 120 degrees using 1 cm to 1 km.",
+      "scope": ""
+    }
+  },
+  {
+    "id": "MAT-09",
+    "subject": "Mathematics",
+    "level": "S1",
+    "term": 2,
+    "topic": "General and Angle Properties of Geometric Figures",
+    "keywords": "angles triangle polygon transversal alternate corresponding supplementary straight line interior exterior acute obtuse reflex",
+    "text": "Angles on a straight line total 180 degrees; angles around a point total 360 degrees. Parallel lines cut by a transversal have equal corresponding and alternate angles. A triangle has interior angle sum 180 degrees, and an n-sided simple polygon has interior angle sum (n−2)×180 degrees.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Mathematics Syllabus (2019)",
+      "printed_pages": [
+        23
+      ],
+      "pdf_pages": [
+        25
+      ],
+      "planner_topic": 8,
+      "learning_goal": "Recognise angles and solve problems with parallel lines and polygons.",
+      "activity": "Draw a triangle and rearrange paper copies of its corner angles along a line.",
+      "assessment": "Find the missing interior angle in a triangle with angles 47 and 68 degrees.",
+      "scope": ""
+    }
+  },
+  {
+    "id": "MAT-10",
+    "subject": "Mathematics",
+    "level": "S1",
+    "term": 2,
+    "topic": "Data Collection and Presentation",
+    "keywords": "data statistics qualitative quantitative discrete continuous tally frequency bar chart pie line graph",
+    "text": "Qualitative data describes categories; quantitative data gives numerical measurements or counts. Discrete values are countable; continuous measurements can vary along a range. A tally chart counts observations. Separate bars represent categories, pie sectors show shares of a total, and line graphs can show change over time.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Mathematics Syllabus (2019)",
+      "printed_pages": [
+        24
+      ],
+      "pdf_pages": [
+        26
+      ],
+      "planner_topic": 9,
+      "learning_goal": "Collect and distinguish data types, present them in tables and suitable graphs.",
+      "activity": "Tally the transport modes used by a small fictional class.",
+      "assessment": "Choose and justify a chart for daily rainfall readings.",
+      "scope": ""
+    }
+  },
+  {
+    "id": "MAT-11",
+    "subject": "Mathematics",
+    "level": "S1",
+    "term": 3,
+    "topic": "Reflection",
+    "keywords": "reflection reflect symmetry mirror cartesian transformation image object x axis y axis",
+    "text": "Reflection produces a mirror image at equal perpendicular distance from the mirror line. In the x-axis, (x,y) becomes (x,−y); in the y-axis, it becomes (−x,y). Reflection in y=x swaps the coordinates. A line of symmetry divides a figure into matching reflected halves.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Mathematics Syllabus (2019)",
+      "printed_pages": [
+        24
+      ],
+      "pdf_pages": [
+        26
+      ],
+      "planner_topic": 10,
+      "learning_goal": "Recognise symmetry and reflect figures including on a Cartesian grid.",
+      "activity": "Plot a triangle and reflect each vertex across the y-axis.",
+      "assessment": "Find the reflection of (3,-2) in the line y=x.",
+      "scope": "Planner lists 12 periods; detailed topic lists 10. Duration requires reconciliation."
+    }
+  },
+  {
+    "id": "MAT-12",
+    "subject": "Mathematics",
+    "level": "S1",
+    "term": 3,
+    "topic": "Equations of Lines",
+    "keywords": "straight line linear graph slope gradient intercept y mx c plot equation",
+    "text": "The equation y=mx+c represents a nonvertical straight line: m is the gradient and c the vertical intercept. From two points with different x-coordinates, gradient equals change in y divided by change in x. Substitute a point to find c. Vertical lines have equations x=constant.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Mathematics Syllabus (2019)",
+      "printed_pages": [
+        25
+      ],
+      "pdf_pages": [
+        27
+      ],
+      "planner_topic": 11,
+      "learning_goal": "Form linear equations from points and plot their graphs.",
+      "activity": "Draw y=2x+1 and y=2x−3 to compare their gradients.",
+      "assessment": "Find the equation of the line through (0,2) and (3,8).",
+      "scope": "Planner title includes curves; detailed syllabus page focuses on linear equations and graphs."
+    }
+  },
+  {
+    "id": "MAT-02",
+    "subject": "Mathematics",
+    "level": "S1",
+    "term": 3,
+    "topic": "Algebra 1",
+    "keywords": "algebra linear equation solve unknown variable x balance simplify substitution expression",
+    "text": "An equation states that two expressions are equal. Preserve equality by performing the same valid operation on both sides. For example, to solve 2x + 3 = 11, subtract 3 from both sides to get 2x = 8, then divide both sides by 2 to get x = 4. Substitution checks the solution. Combine like terms when simplifying expressions.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Mathematics Syllabus (2019)",
+      "printed_pages": [
+        26,
+        27
+      ],
+      "pdf_pages": [
+        28,
+        29
+      ],
+      "planner_topic": 12,
+      "learning_goal": "Represent quantities with letters, simplify and evaluate expressions, solve simple one-variable equations.",
+      "activity": "Use a drawing of a balance to illustrate equal operations on both sides.",
+      "assessment": "Solve 4x−5=19 and check by substitution.",
+      "scope": "S1 focus is simple equations; quadratic equations appear in S3 in the planner."
+    }
+  },
+  {
+    "id": "MAT-13",
+    "subject": "Mathematics",
+    "level": "S1",
+    "term": 3,
+    "topic": "Business Arithmetic",
+    "keywords": "business arithmetic profit loss cost selling price commission simple interest insurance discount percentage",
+    "text": "Profit is selling revenue minus total costs; a negative result is a loss. Profit percentage on cost is profit divided by cost times 100. Discount reduces the marked price. Simple interest equals principal times annual rate as a decimal times time in years. Commission is a payment based on an agreed rate; insurance involves paying a premium for agreed cover.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Mathematics Syllabus (2019)",
+      "printed_pages": [
+        27
+      ],
+      "pdf_pages": [
+        29
+      ],
+      "planner_topic": 13,
+      "learning_goal": "Calculate business quantities, profit or loss percentages and simple interest.",
+      "activity": "Invent prices for a school shop and compare two discount offers.",
+      "assessment": "An item costs UGX 12,000 and sells for UGX 15,000. Find profit and profit percentage.",
+      "scope": ""
+    }
+  },
+  {
+    "id": "MAT-14",
+    "subject": "Mathematics",
+    "level": "S1",
+    "term": 3,
+    "topic": "Time and Time Tables",
+    "keywords": "time timetable time tables duration clock hours minutes seconds calendar arrival departure itinerary",
+    "text": "One hour is 60 minutes; one minute is 60 seconds. The 24-hour clock runs from 00:00 to 23:59. To find a duration crossing midnight, calculate time to midnight and then time after midnight. Convert to common units before arithmetic.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Mathematics Syllabus (2019)",
+      "printed_pages": [
+        28
+      ],
+      "pdf_pages": [
+        30
+      ],
+      "planner_topic": 14,
+      "learning_goal": "Use time units, read different time representations and solve practical timetable problems.",
+      "activity": "Build a fictional bus itinerary with arrival and departure times.",
+      "assessment": "A bus leaves at 22:45 and arrives at 01:20 next day. Find the travel time.",
+      "scope": ""
+    }
+  },
+  {
+    "id": "PHY-03",
+    "subject": "Physics",
+    "level": "S1",
+    "term": 1,
+    "topic": "Introduction to Physics",
+    "keywords": "physics branches science career laboratory lab safety rules hazard",
+    "text": "Physics studies matter, energy and their interactions. Mechanics deals with motion and forces; optics studies light; thermal physics studies heat. Physics helps explain everyday devices and natural phenomena. In a laboratory, follow instructions, wear suitable protection, report spills or damage, and ask a teacher before using unfamiliar equipment.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Physics Syllabus (2019)",
+      "printed_pages": [
+        16
+      ],
+      "pdf_pages": [
+        18
+      ],
+      "planner_topic": 1,
+      "learning_goal": "Recognise physics in everyday life and practise safe laboratory behaviour.",
+      "activity": "List household devices and identify a branch of physics related to each.",
+      "assessment": "Explain why a damaged measuring instrument should be reported to a teacher.",
+      "scope": ""
+    }
+  },
+  {
+    "id": "PHY-01",
+    "subject": "Physics",
+    "level": "S1",
+    "term": 1,
+    "topic": "Measurements in Physics",
+    "keywords": "measurement measure density float floating sink sinking water ship boat mass volume area length units kg m3 balance cylinder buoyancy displacement errors scientific notation significant figures ocean currents purity fair test",
+    "text": "Density is mass divided by volume. SI units are kg/m³. A 200 g object occupying 100 cm³ has density 2 g/cm³. A body less dense on average than water can float. Use a balance for mass, ruler for lengths, measuring cylinder for liquid volume and displacement for irregular solids. Repeat readings and average them to reduce random error. Scientific notation expresses a number as a coefficient from 1 up to 10 multiplied by a power of ten. Temperature and density differences can contribute to ocean circulation.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Physics Syllabus (2019)",
+      "printed_pages": [
+        17,
+        18
+      ],
+      "pdf_pages": [
+        19,
+        20
+      ],
+      "planner_topic": 2,
+      "learning_goal": "Measure physical quantities, improve accuracy, record data, use significant figures, investigate density and floating.",
+      "activity": "Predict whether two objects float, measure their mass and volume, then compare predictions.",
+      "assessment": "Find the density of a 60 g object occupying 80 cm³; predict its behaviour in water.",
+      "scope": "Mention uses of vernier calipers and micrometers, not reading their scales. Do not conduct density-bottle experiments; numerical results may be used. Emphasise accuracy, significant figures and fair testing."
+    }
+  },
+  {
+    "id": "PHY-04",
+    "subject": "Physics",
+    "level": "S1",
+    "term": 2,
+    "topic": "States of Matter",
+    "keywords": "matter solid solids liquid liquids gas gases plasma particles diffusion brownian motion melting boiling freezing condensation evaporation",
+    "text": "Matter has mass and occupies space. Solid particles vibrate around fixed positions; liquid particles move past one another; gas particles are widely spaced and move freely. Plasma contains freely moving charged particles. Diffusion is net spreading from higher to lower concentration, due to random particle motion. Brownian motion is the irregular movement of suspended particles caused by collisions with surrounding molecules. Heating can change state.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Physics Syllabus (2019)",
+      "printed_pages": [
+        19,
+        20
+      ],
+      "pdf_pages": [
+        21,
+        22
+      ],
+      "planner_topic": 3,
+      "learning_goal": "Use particle ideas to explain properties, state changes, diffusion, Brownian motion and plasma.",
+      "activity": "Observe a drop of food colouring spreading in still water with teacher guidance.",
+      "assessment": "Use particle ideas to explain why a gas fills its container.",
+      "scope": "Do not introduce cooling curves here; include plasma."
+    }
+  },
+  {
+    "id": "PHY-02",
+    "subject": "Physics",
+    "level": "S1",
+    "term": 2,
+    "topic": "Effects of Forces",
+    "keywords": "force forces weight gravity mass newton motion balanced resultant friction adhesion cohesion surface tension capillarity",
+    "text": "A force is a push or pull measured in newtons. Balanced forces have zero resultant; unbalanced forces can change motion. Weight is gravitational force: W=mg, while mass is measured in kilograms. Use g=10 N/kg only as an approximation when specified. Friction opposes relative motion between surfaces. Cohesion is attraction between like substances, adhesion between unlike substances. Together these help explain capillarity and surface tension. Perpendicular force magnitudes can be combined using Pythagoras.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Physics Syllabus (2019)",
+      "printed_pages": [
+        20,
+        21
+      ],
+      "pdf_pages": [
+        22,
+        23
+      ],
+      "planner_topic": 4,
+      "learning_goal": "Explain force effects, distinguish mass and weight, calculate simple resultants and discuss friction and molecular forces.",
+      "activity": "Compare predicted motion in balanced and unbalanced tug-of-war examples.",
+      "assessment": "Calculate the weight of a 6 kg object if g=10 N/kg.",
+      "scope": "Do not require F=ma, resultant angle, quantitative friction or mathematical surface tension at this stage. Emphasise W=mg."
+    }
+  },
+  {
+    "id": "PHY-05",
+    "subject": "Physics",
+    "level": "S1",
+    "term": 2,
+    "topic": "Temperature Measurements",
+    "keywords": "temperature heat thermometer scale calibration celsius kelvin thermometric liquid atmospheric temperature",
+    "text": "Temperature describes how hot or cold something is; heat is energy transferred because of a temperature difference. Thermometers respond to a temperature-dependent property. A Celsius scale can be calibrated using two reference points. A digital sensor produces a reading electronically. Daily air temperatures change with sunlight, cloud cover and other weather conditions.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Physics Syllabus (2019)",
+      "printed_pages": [
+        22
+      ],
+      "pdf_pages": [
+        24
+      ],
+      "planner_topic": 5,
+      "learning_goal": "Distinguish heat and temperature, understand temperature scales, calibration and daily changes.",
+      "activity": "Compare morning and afternoon air temperatures using a suitable thermometer.",
+      "assessment": "Explain why two containers can have the same temperature but different amounts of internal energy.",
+      "scope": "Gas and resistance thermometers are outside this level. Use safe teacher-supervised measuring equipment."
+    }
+  },
+  {
+    "id": "PHY-06",
+    "subject": "Physics",
+    "level": "S1",
+    "term": 3,
+    "topic": "Heat Transfer",
+    "keywords": "heat transfer conduction convection radiation insulation greenhouse global warming vacuum flask",
+    "text": "Conduction transfers thermal energy through neighbouring particles and, in metals, mobile electrons. Convection transfers energy as a fluid moves: warmer fluid often rises as its density decreases. Radiation transfers energy through electromagnetic waves and can travel through a vacuum. Insulation reduces energy transfer. Greenhouse gases influence Earth’s heat balance by absorbing and emitting infrared radiation.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Physics Syllabus (2019)",
+      "printed_pages": [
+        23
+      ],
+      "pdf_pages": [
+        25
+      ],
+      "planner_topic": 6,
+      "learning_goal": "Explain heat transfer mechanisms and applications, including insulation and climate.",
+      "activity": "Compare drawings of heat movement through a metal spoon, warm air and sunlight.",
+      "assessment": "Explain how a vacuum flask reduces conduction, convection and radiation.",
+      "scope": ""
+    }
+  },
+  {
+    "id": "PHY-07",
+    "subject": "Physics",
+    "level": "S1",
+    "term": 3,
+    "topic": "Expansion of Solids, Liquids and Gases",
+    "keywords": "expansion thermal expand contract solids liquids gases anomalous water ice density bridge gaps",
+    "text": "Most materials expand when heated and contract when cooled. Particle spacing generally increases as temperature rises. Expansion gaps allow structures to change length. Water reaches maximum density near 4°C; below that it expands as it cools toward freezing. Ice is less dense than liquid water and can float, insulating the water below.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Physics Syllabus (2019)",
+      "printed_pages": [
+        24
+      ],
+      "pdf_pages": [
+        26
+      ],
+      "planner_topic": 7,
+      "learning_goal": "Explain thermal expansion and applications, including unusual behaviour of water.",
+      "activity": "Consider why a bridge needs expansion joints and why ice stays at a pond surface.",
+      "assessment": "Explain why a frozen pond may still contain liquid water beneath the ice.",
+      "scope": "Gas laws and numerical treatment of gas expansion are outside S1 scope here."
+    }
+  },
+  {
+    "id": "PHY-08",
+    "subject": "Physics",
+    "level": "S1",
+    "term": 3,
+    "topic": "Nature of Light; Reflection at Plane Surfaces",
+    "keywords": "light reflection mirror ray incidence normal angle shadow eclipse pinhole camera periscope luminous illuminated",
+    "text": "Light travels in straight lines in a uniform medium. A light source emits light; an illuminated object reflects it. Shadows form where an opaque object blocks light. In a plane mirror, the angle of incidence equals the angle of reflection, both measured from the normal. The mirror image is upright, virtual and the same distance behind the mirror as the object is in front. A pinhole camera forms an inverted image.",
+    "source": "Walimu original teaching note",
+    "reviewed": false,
+    "curriculum": {
+      "document": "NCDC Lower Secondary Physics Syllabus (2019)",
+      "printed_pages": [
+        25
+      ],
+      "pdf_pages": [
+        27
+      ],
+      "planner_topic": 8,
+      "learning_goal": "Explain light sources, shadows, eclipses, plane reflection and its practical applications.",
+      "activity": "Draw incident and reflected rays for a mirror and measure angles from the normal.",
+      "assessment": "If a ray strikes a plane mirror at 35 degrees to the normal, find its reflection angle.",
+      "scope": "Use safe indirect demonstrations; never look directly at the Sun."
+    }
+  }
 ]
