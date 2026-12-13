@@ -69,3 +69,67 @@ def test_unrelated_question_still_has_no_match():
     r = client.post('/ask', json={'subject':'Physics','question':'dinosaurs',
         'history':[{'question':'What is density?', 'answer':'Mass divided by volume.'}]})
     assert r.json()['status'] == 'no_match'
+
+
+def stream_events(response):
+    import json
+    return [json.loads(line) for line in response.text.splitlines()]
+
+
+def test_stream_generation(monkeypatch):
+    async def fake(payload):
+        assert payload['stream'] is True
+        assert payload['model'] == main.MODEL
+        yield {'message':{'content':'Density '}, 'done':False}
+        yield {'message':{'content':'is mass / volume.'}, 'done':False}
+        yield {'done':True, 'eval_duration':2_000_000_000, 'eval_count':20}
+    monkeypatch.setattr(main,'ollama_chunks',fake)
+    r=client.post('/ask/stream',json={'subject':'Physics','question':'What is density?'})
+    events=stream_events(r)
+    assert r.status_code==200 and 'application/x-ndjson' in r.headers['content-type']
+    assert [e['type'] for e in events]==['start','delta','delta','done']
+    final=events[-1]['response']
+    assert final['answer']=='Density is mass / volume.' and final['tokens_per_second']==10
+    assert final['sources'][0]['id']=='PHY-01' and not main.LOCK.locked()
+
+
+def test_stream_greeting_and_no_match():
+    for question,status in [('hey','greeting'),('dinosaurs','no_match')]:
+        r=client.post('/ask/stream',json={'subject':'Physics','question':question})
+        assert stream_events(r)[0]['response']['status']==status
+
+
+def test_stream_incomplete(monkeypatch):
+    async def fake(payload):
+        yield {'message':{'content':'Partial'},'done':False}
+    monkeypatch.setattr(main,'ollama_chunks',fake)
+    events=stream_events(client.post('/ask/stream',json={'subject':'Physics','question':'What is density?'}))
+    assert events[-1]['type']=='error' and not main.LOCK.locked()
+
+
+def test_stream_busy():
+    assert main.LOCK.acquire(blocking=False)
+    try:
+        events=stream_events(client.post('/ask/stream',json={'subject':'Physics','question':'What is density?'}))
+        assert events[0]['type']=='error' and main.LOCK.locked()
+    finally:
+        main.LOCK.release()
+
+
+def test_stream_close_releases_lock(monkeypatch):
+    import asyncio
+    closed=[]
+    async def fake(payload):
+        try:
+            yield {'message':{'content':'Partial'},'done':False}
+        finally:
+            closed.append(True)
+    monkeypatch.setattr(main,'ollama_chunks',fake)
+    async def scenario():
+        gen=main.answer_frames(main.Ask(subject='Physics',question='What is density?'))
+        await anext(gen)
+        await anext(gen)
+        assert main.LOCK.locked()
+        await gen.aclose()
+        assert not main.LOCK.locked() and closed
+    asyncio.run(scenario())
